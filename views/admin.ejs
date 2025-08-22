@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ispovijesti.ba</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <h1 class="nav__title">Admin panel</h1>
+
+            <ul class="nav__list">
+                <li class="nav__list--item">
+                    <a href="/new">Napisi ispovijest</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="">Odobravanje</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="/auth/logout">Logout</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="filters">
+                <label for="filter__select">Sortiraj po: </label>
+                
+                <select id="filter__select" class="filter__select" name="filter__select">
+                    <option value="pending">Na čekanju</option>
+                    <option value="published">Objavljeno</option>
+                    <option value="rejected">Odbijeno</option>
+                </select>
+            </div>
+
+            <div class="confessions">
+                <% if(confessions.length === 0) { %>
+                    <p>Nema ispovijesti</p>
+                <% } else { %>
+                    <div class="confessions">
+                    <% confessions.forEach(confession => { %>
+                            <div class="card">
+                                <p class="card__content"><%= confession.content %></p>  
+
+                                <div class="card__actions">
+                                    <button class="like__btn btn" data-id="<%= confession.id %>">
+                                        <span class="like_text">❤️ <span class="likes__count"><%= confession.likes_count %></span></span>
+                                    </button>
+
+                                    <a class="comment__btn btn" data-id="<%= confession.id %>">
+                                        <span class="comment__text">💬 <span class="comments__count"><%= confession.comments_count %></span></span>
+                                    </a>
+
+                                    <button class="favorite__btn btn" data-id="<%= confession.id %>">
+                                        <span class="favorite__text">⭐ <span class="favorites__count"><%= confession.favorites_count %></span></span>
+                                    </button>
+
+                                    <button class="delete__btn btn" data-id="<%= confession.id %>">
+                                        🗑 Izbriši
+                                    </button>
+                                </div>
+                                <span class="status">Status: <%= confession.status %></span>
+                            </div>
+                    <% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const filterSelect = document.querySelector(".filter__select")
+        const confessionsContainer = document.querySelector(".confessions")
+
+        filterSelect.addEventListener("change", async () => {
+            const status = filterSelect.value
+
+            try {
+                const res = await fetch(`/admin-filter?status=${status}`)
+
+                if(res.ok) {
+                    const data = await res.json()
+
+                    confessionsContainer.innerHTML = ""
+
+                    if(data.confessions.length === 0) {
+                        confessionsContainer.innerHTML = "<p>Nema ispovijesti</p>"
+                        return
+                    }
+
+                    data.confessions.forEach(confession => {
+                        const card = document.createElement("div")
+                        card.classList.add("card")
+
+                        card.innerHTML = `
+                            <p class="card__content">${confession.content}</p>  
+                            <div class="card__actions">
+                                <span>❤️ ${confession.likes_count}</span>
+                                <span>💬 ${confession.comments_count}</span>
+                                <span>⭐ ${confession.favorites_count}</span>
+                                <button class="delete__btn btn" data-id="${confession.id}">
+                                        🗑 Izbriši
+                                </button>
+                            </div>
+                            <span class="status">Status: ${confession.status}</span>
+                        `
+
+                        confessionsContainer.appendChild(card)
+                    });
+                }
+            } catch (error) {
+                console.log(error);
+
+            }
+        })
+
+        const deleteButtons = document.querySelectorAll(".delete__btn")
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", async() => {
+                try {
+                    const confessionId = button.dataset.id
+
+                    if (!confirm("Da li si siguran da želiš obrisati ovu ispovijest?")) return
+
+                    const res = await fetch(`/admin/delete-confession/${confessionId}`, {
+                        method: "DELETE",
+                        headers: { "Content-Type": "application/json"}
+                    })
+
+                    if(res.ok) {
+                        button.closest(".card").remove()
+                    }
+                } catch (error) {
+                    console.log(error);
+                }
+            })
+        })
+
+        const commentButtons = document.querySelectorAll(".comment__btn")
+
+        commentButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const confessionId = button.dataset.id
+                window.location = `/comments/${confessionId}`
+            })
+        })
+    </script>
+</body>
+</html>

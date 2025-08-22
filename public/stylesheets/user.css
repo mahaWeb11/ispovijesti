@@ -1,0 +1,34 @@
+main {
+    margin-top: 3em;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+@media (min-width: 1000px) {
+
+body, html {
+    height: 100%;
+    margin: 0;
+}
+
+main {
+    display: flex;
+    justify-content: center; /* horizontalno centriranje */
+    align-items: flex-start; /* vertikalno poravnanje prema vrhu */
+    height: 100vh;
+    padding-top: 15vh;      /* pomakni sadržaj malo niže od vrha */
+    text-align: center;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 5vw, 3.5rem); /* responsive font */
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/register.css">
+    
+    <title>Ispovijesti.ba</title>
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <h1 class="nav__title"><a href="/">Ispovijesti.ba</a></h1>
+             <ul class="nav__list">
+                <li class="nav__list--item">
+                    <a href="/approval">Odobravanje</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="/new">Napisi ispovijest</a>
+                </li>
+                <% if(user && user.role === "admin") { %>
+                    <li class="nav__list--item">
+                        <a href="/admin">Admin panel</a>
+                    </li>
+                    <li class="nav__list--item">
+                        <a href="/auth/logout">Logout</a>
+                    </li>
+                <% } else if(user) { %>
+                    <li class="nav__list--item">
+                        <a href="/user">Profil</a>
+                    </li>
+                    <li class="nav__list--item">
+                        <a href="/auth/logout">Logout</a>
+                    </li>
+                <% }  %>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <form action="/auth/register" method="POST">
+            <label for="username">Username: </label>
+            <input type="text" name="username" id="username"><br>
+
+            <label for="email">Email: </label>
+            <input type="email" name="email" id="email"><br>
+
+            <label for="password">Password: </label>
+            <input type="password" name="password" id="password"><br>
+
+            <label for="confirmPassword">Confirm password: </label>
+            <input type="password" name="confirmPassword" id="confirmPassword"><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+
+     <footer>
+        <h2>Ispovijesti.ba</h2>
+        <p>COPYRIGHT © 2025 - SVA PRAVA ZADRŽANA </p>
+    </footer>
+</body>
+</html>

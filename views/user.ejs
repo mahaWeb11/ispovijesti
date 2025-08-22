@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ispovijesti.ba</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/user.css">
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <h1 class="nav__title"><a href="/">Ispovijesti.ba</a></h1>
+            <ul class="nav__list">
+                <li class="nav__list--item">
+                    <a href="/new">Napisi ispovijest</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="">Odobravanje</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="/favorites-list">Moji favoriti</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="/auth/logout">Logout</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Dobrodošao, <%= user.username %>!</h2>
+    </main>
+
+    <footer>
+        <h2>Ispovijesti.ba</h2>
+        <p>COPYRIGHT © 2025 - SVA PRAVA ZADRŽANA </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,127 @@
+main {
+    display: flex;
+    justify-content: center;
+    padding: 2.5em 1em;
+    background: #f4f6f8;
+}
+
+.content {
+    font-size: 1.4rem;
+}
+
+.comment__container {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.5em 2em;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* H2 unutar comment container */
+.comment__container h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #111827;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5em;
+    margin-bottom: .6em;
+}
+
+/* === Komentari === */
+.comment__card {
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.2em 1.5em;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.comment__card--content {
+    font-size: 1.15rem;
+    color: #1f2937;
+    margin-bottom: .6em;
+    line-height: 1.65;
+}
+
+.comment__card--timestamp {
+    font-size: 0.9rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Tekst kad nema komentara */
+.noComments__text {
+    text-align: center;
+    font-size: 1.15rem;
+    color: #6b7280;
+    padding: 1em 0;
+}
+
+/* === Forma za komentar === */
+.new__comment {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.new__comment label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.new__comment textarea {
+    padding: 1em;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    font-size: 1.05rem;
+    resize: vertical;
+    min-height: 110px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.new__comment textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+
+.new__comment button {
+    align-self: flex-end;
+    padding: 0.65em 1.5em;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+.new__comment button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+}
+
+@media (min-width: 1000px) {
+    .content {
+        font-size: 1.6rem;
+    }
+}

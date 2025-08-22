@@ -1,0 +1,81 @@
+main {
+    margin-top: 1.5em;
+}
+
+.card__text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1em;
+}
+
+.buttons {
+    margin-top: 1em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+}
+
+.btn {
+    min-width: 120px;        
+    height: 45px;           
+    padding: 0 1.2em; 
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;     
+    transition: all 0.2s ease;
+}
+
+.approve__btn {
+    background: linear-gradient(135deg, #43a047, #66bb6a);
+    color: white;
+}
+
+.approve__btn:hover {
+    background: linear-gradient(135deg, #388e3c, #4caf50);
+    transform: scale(1.05); 
+    transition: all 0.25s ease;
+}
+
+.reject__btn {
+    background: linear-gradient(135deg, #e53935, #ef5350);
+    color: white;
+}
+
+.reject__btn:hover {
+    background: linear-gradient(135deg, #d32f2f, #f44336);
+    transform: scale(1.05);
+    transition: all 0.25s ease;
+}
+
+.text {
+    font-size: 1.2rem;
+}
+
+@media (min-width: 1000px) {
+    .card__text {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        font-size: 1.2rem;
+    }
+
+    .text {
+        margin-top: 2em;
+        font-size: 1.8rem;
+    }
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+main {
+  flex: 1; /* gura footer dolje */
+}
