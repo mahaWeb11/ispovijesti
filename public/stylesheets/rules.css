@@ -1,0 +1,58 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* glavni sadržaj zauzima sav preostali prostor */
+}
+
+h2 {
+    text-align: center;
+    color: #1E3A8A;
+}
+
+.rules-list {
+    margin: 1.5em 0;
+    padding-left: 1.5em;
+}
+
+.rules-list li {
+    margin-bottom: 0.8em;
+    padding-left: 0.5em;
+    position: relative;
+}
+
+.rules-list li::before {
+    content: "✔";
+    color: #1E3A8A;
+    font-weight: bold;
+    position: absolute;
+    left: -1.2em;
+}
+
+.note {
+    margin-top: 1.5em;
+    font-style: italic;
+    text-align: center;
+    color: #555;
+}
+
+/* Responsive adjustments */
+@media (min-width: 600px) {
+    .container {
+        font-size: 1.3rem;
+        padding: 3em;
+    }
+}
+
+@media (min-width: 900px) {
+    .container {
+        font-size: 1.4rem;
+    }
+}

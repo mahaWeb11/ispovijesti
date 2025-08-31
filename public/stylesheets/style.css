@@ -80,7 +80,6 @@ header {
 .card {
     margin: 1.5em 0;
     max-width: 700px;
-    min-height: 175px;
     border: 1px solid #ddd;
     border-radius: 10px;
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
@@ -130,6 +129,7 @@ header {
 }
 
 footer {
+    width: 100%;
     padding: 1em 0;
     background-color: #1E3A8A;
     color: #fff;
@@ -260,6 +260,12 @@ h1, h2, h3 {
     .nav__list.show {
         display: flex;
     }
+}
+
+.card__content {
+    word-wrap: break-word;     /* legacy support */
+    overflow-wrap: break-word; /* modern browsers */
+    word-break: break-word;    /* extreme fallback */
 }
 
 /*body { background-color: #121212; color: #e0e0e0; }

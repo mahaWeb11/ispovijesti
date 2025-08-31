@@ -6,6 +6,16 @@ form {
     flex-direction: column;
 }
 
+.rules {
+  font-size: 1.2rem;
+  margin-bottom: .5em;
+  color: #2c3e50;
+}
+
+.rules a {
+  color: red;
+  margin-bottom: 1em;
+}
 
 label {
   font-size: 1.2rem;
@@ -53,6 +63,10 @@ button:active {
 @media (min-width: 1000px) {
   main {
     margin: 4em 0;
+  }
+
+  .rules {
+    font-size: 1.4rem;
   }
 
   label {
