@@ -1,0 +1,58 @@
+.btn {
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #4f46e5, #3b82f6);
+  color: #fff;
+}
+
+.comments__btn {
+    display: block;
+    margin: 1.5em auto;   /* centrirano */
+    padding: .8em 1.5em;     /* VEĆI padding */
+    font-size: 1.2rem;   /* VEĆI tekst */
+    border-radius: 14px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: #fff;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;     
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #3b82f6, #4f46e5);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  transform: translateY(-2px);
+}
+
+.status__text,
+.blocked__text {
+    text-align: center;
+}
+
+@media (min-width: 900px) {
+    .card {
+        min-width: 600px;
+    }
+}

@@ -21,6 +21,7 @@ import adminFilterRouter from "./routes/adminFilter.js"
 import approvalRouter from "./routes/approval.js"
 import topTenLikedRouter from "./routes/topTenLiked.js"
 import rulesRouter from "./routes/rules.js"
+import usersList from "./routes/usersList.js"
 
 dotenv.config()
 
@@ -68,6 +69,7 @@ app.use("/admin-filter", adminFilterRouter)
 app.use("/approval", approvalRouter)
 app.use("/top-ten", topTenLikedRouter)
 app.use("/rules", rulesRouter)
+app.use("/users-list", usersList)
 
 app.listen(PORT, () => {
     console.log(`App is running on port ${PORT}`);

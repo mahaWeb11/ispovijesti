@@ -5,18 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ispovijesti.ba</title>
     <link rel="stylesheet" href="/stylesheets/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <nav class="nav">
             <h1 class="nav__title">Admin panel</h1>
 
-            <ul class="nav__list">
+            <button class="nav__toggle" id="navToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav__list" id="navMenu">
                 <li class="nav__list--item">
                     <a href="/new">Napisi ispovijest</a>
                 </li>
                 <li class="nav__list--item">
-                    <a href="">Odobravanje</a>
+                    <a href="/users-list">Odobravanje</a>
+                </li>
+                <li class="nav__list--item">
+                    <a href="/users-list">Lista korisnika</a>
                 </li>
                 <li class="nav__list--item">
                     <a href="/auth/logout">Logout</a>
@@ -149,6 +158,22 @@
                 window.location = `/comments/${confessionId}`
             })
         })
+
+        const navToggle = document.getElementById("navToggle");
+        const navMenu = document.getElementById("navMenu");
+        
+        navToggle.addEventListener("click", () => {
+            navMenu.classList.toggle("show");
+            
+            const icon = navToggle.querySelector("i");
+            if (navMenu.classList.contains("show")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+            } else {
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            }
+        });
     </script>
 </body>
 </html>

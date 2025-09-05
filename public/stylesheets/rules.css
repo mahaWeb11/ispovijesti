@@ -9,7 +9,7 @@ body {
 }
 
 main {
-    flex: 1; /* glavni sadržaj zauzima sav preostali prostor */
+    flex: 1;
 }
 
 h2 {

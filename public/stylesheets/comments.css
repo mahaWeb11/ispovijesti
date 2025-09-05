@@ -17,7 +17,7 @@ main {
     gap: 1.5em;
     background: #fff;
     border-radius: 14px;
-    padding: 1.5em 2em;
+    padding: 1.5em 1em;
     box-shadow: 0 4px 12px rgba(0,0,0,0.06);
 }
 
@@ -59,7 +59,6 @@ main {
     font-style: italic;
 }
 
-/* Tekst kad nema komentara */
 .noComments__text {
     text-align: center;
     font-size: 1.15rem;
@@ -67,11 +66,8 @@ main {
     padding: 1em 0;
 }
 
-/* === Forma za komentar === */
 .new__comment {
     background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
     padding: 1.2em;
     display: flex;
     flex-direction: column;

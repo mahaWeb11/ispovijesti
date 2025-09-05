@@ -73,3 +73,45 @@ button:active {
     font-size: 1.4rem;
   }
 }
+
+@media (max-width: 899px) {
+  .nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__list {
+    display: none;
+    flex-direction: column;
+    gap: 1em;
+    background-color: #1E3A8A;
+    padding: 1em;
+    width: 100%;
+    max-width: 100vw;   /* <-- FIX da ne štrči van ekrana */
+    box-sizing: border-box;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+  }
+
+  .nav__list.show {
+    display: flex;
+  }
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+textarea, input, button, .nav__list {
+  max-width: 100%;
+  box-sizing: border-box;
+}

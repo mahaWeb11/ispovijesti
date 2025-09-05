@@ -2,22 +2,26 @@ import pool from "../db/db.js"
 
 export const getComments = async (req, res) => {
     try {
-        const confessionId = req.params.id
+        const confessionId = req.params.id;
 
-        const query = "SELECT * FROM comments WHERE confession_id = $1"
+        const query = `SELECT comments.*, users.username FROM comments JOIN users ON comments.user_id = users.id WHERE confession_id = $1 ORDER BY comments.created_at DESC`;
 
-        const result = await pool.query(query, [confessionId])
+        const result = await pool.query(query, [confessionId]);
 
-        const confessionQuery = "SELECT * FROM confessions WHERE id = $1"
+        const confessionQuery = "SELECT * FROM confessions WHERE id = $1";
+        const confessionResult = await pool.query(confessionQuery, [confessionId]);
 
-        const confessionResult = await pool.query(confessionQuery, [confessionId])
-
-        res.render("comments", { comments: result.rows, confessionId, user: req.user, confession: confessionResult.rows[0] })
+        res.render("comments", { 
+            comments: result.rows, 
+            confessionId, 
+            user: req.user, 
+            confession: confessionResult.rows[0] 
+        });
     } catch (error) {
         console.log(error);
-        return res.status(500).json({msg: "Server error"})
+        return res.status(500).json({ msg: "Server error" });
     }
-}
+};
 
 export const postComment = async(req, res) => {
     try {
