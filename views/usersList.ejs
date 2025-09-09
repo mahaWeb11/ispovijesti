@@ -27,7 +27,7 @@
                             <div class="card">
                                 <p class="card__content">Korisnik: <%= user.username %></p>  
 
-                                <button class="btn comments__btn">Komentari korisnika</button>
+                                <button class="btn comments__btn" data-id="<%= user.id %>">Komentari korisnika</button>
 
                                 <div class="card__actions">
                                     <button class="btn danger deactivate__button" data-id="<%= user.id %>">Deaktiviraj</button>
@@ -130,6 +130,16 @@
                 } catch (error) {
                     console.error(error);
                 }
+            })
+        })
+
+        const commentButtons = document.querySelectorAll(".comments__btn")
+
+        commentButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const userId = button.dataset.id
+
+                window.location.href = `/user-comments/${userId}`;
             })
         })
     </script>

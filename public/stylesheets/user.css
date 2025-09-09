@@ -18,15 +18,15 @@ body, html {
 
 main {
     display: flex;
-    justify-content: center; /* horizontalno centriranje */
-    align-items: flex-start; /* vertikalno poravnanje prema vrhu */
+    justify-content: center; 
+    align-items: flex-start; 
     height: 100vh;
-    padding-top: 15vh;      /* pomakni sadržaj malo niže od vrha */
+    padding-top: 15vh;      
     text-align: center;
 }
 
 h2 {
-    font-size: clamp(1.5rem, 5vw, 3.5rem); /* responsive font */
+    font-size: clamp(1.5rem, 5vw, 3.5rem); 
     font-weight: bold;
     line-height: 1.2;
 }

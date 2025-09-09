@@ -43,7 +43,6 @@ h2 {
     color: #555;
 }
 
-/* Responsive adjustments */
 @media (min-width: 600px) {
     .container {
         font-size: 1.3rem;

@@ -263,9 +263,9 @@ h1, h2, h3 {
 }
 
 .card__content {
-    word-wrap: break-word;     /* legacy support */
-    overflow-wrap: break-word; /* modern browsers */
-    word-break: break-word;    /* extreme fallback */
+    word-wrap: break-word;     
+    overflow-wrap: break-word; 
+    word-break: break-word;    
 }
 
 /*body { background-color: #121212; color: #e0e0e0; }
