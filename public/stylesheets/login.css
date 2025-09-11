@@ -34,7 +34,7 @@ body form input:focus {
 }
 
 body form button {
-  background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+  background: #4E0911;
   color: #fff;
   margin-top: 1.5em;
   padding: .75em 1.5em;
@@ -46,7 +46,7 @@ body form button {
 }
 
 body form button:hover {
-  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+  background: #4E0911;
   transform: scale(1.05);
 }
 
@@ -70,4 +70,8 @@ body {
     margin: 3em 0;
     flex: 1; 
 }
+}
+
+footer {
+  display: none;
 }

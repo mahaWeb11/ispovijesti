@@ -1,3 +1,5 @@
+import pool from "../db/db.js"
+
 export const getUserList = async(req, res) => {
     try {
         const query = "SELECT * FROM users WHERE role = 'user'"
@@ -6,7 +8,7 @@ export const getUserList = async(req, res) => {
 
         res.render("usersList", { users: result.rows})
     } catch (error) {
-        console.error(err);
+        console.error(error);
         res.status(500).json({ message: "Greška na serveru" });
     }
 }

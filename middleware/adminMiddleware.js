@@ -4,6 +4,6 @@ export const checkAdmin = (req, res, next) => {
             return next()
         }
     } catch (error) {
-        return res.status(401).json({msg: "Morate biti ulogovani"})
+        return res.status(401).json({msg: "Morate biti admin"})
     }
 }

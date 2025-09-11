@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/usersList.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <title>Document</title>
+    <style>
+        .card p {
+            margin: .5em 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <h1 class="nav__title"><a href="/admin">Admin</a></h1>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="confessions">
+                <% if(reports.length === 0) { %>
+                    <p>Nema prijava</p>
+                <% } else { %>
+                    <% reports.forEach(report => { %>
+                        <div class="card">
+                            <p class="card__content"><strong>Ispovijest:</strong> <%= report.content %></p>
+                            <p><strong>Korisnik koji je prijavio:</strong> <%= report.user_id || "Gost" %></p>
+                            <p><strong>Prijavljeno:</strong> <%= new Date(report.created_at).toLocaleString("bs-BA") %></p>
+
+                            <div class="card__actions">
+                                <button class="btn danger delete__btn" data-id="<%= report.confession_id %>">Obriši ispovijest</button>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const deleteButtons = document.querySelectorAll(".delete__btn");
+
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", async () => {
+                const confessionId = button.dataset.id;
+                if(!confirm("Da li ste sigurni da želite obrisati ovu ispovijest?")) return;
+
+                try {
+                    const res = await fetch(`/report/delete-confession/${confessionId}`, {
+                        method: "DELETE"
+                    });
+
+                    if(res.ok){
+                        alert("Ispovijest obrisana!");
+                        button.closest(".card").remove();
+                    } else {
+                        alert("Greška pri brisanju");
+                    }
+                } catch(error){
+                    console.log(error);
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

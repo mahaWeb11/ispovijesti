@@ -53,6 +53,12 @@
 
     <main>
         <div class="container">
+            <div class="buttons">
+                <button class="btn topTenBtn">Top 10 ispovijesti sedmice</button>
+                <button class="btn monthBtn">Ispovijest mjeseca</button>
+                <button class="btn dailyBtn">Ispovijest dana</button>
+            </div>
+
             <div class="filters">
                 <label for="filter__select">Sortiraj po: </label>
                 
@@ -64,33 +70,8 @@
                 </select>
             </div>
 
-            <div class="confessions">
-                <% if(confessions.length === 0) { %>
-                    <p>Nema ispovijesti</p>
-                <% } else { %>
-                    <div class="confessions">
-                    <% confessions.forEach(confession => { %>
-                            <div class="card">
-                                <p class="card__content"><%= confession.content %></p>  
-
-                                <div class="card__actions">
-                                    <button class="like__btn btn" data-id="<%= confession.id %>">
-                                        <span class="like_text"><i class="fa-solid fa-heart"></i> <span class="likes__count"><%= confession.likes_count %></span></span>
-                                    </button>
-
-                                    <a class="comment__btn btn" data-id="<%= confession.id %>">
-                                        <span class="comment__text"><i class="fa-solid fa-comment"></i> <span class="comments__count"><%= confession.comments_count %></span></span>
-                                    </a>
-
-                                    <button class="favorite__btn btn" data-id="<%= confession.id %>">
-                                        <span class="favorite__text"><i class="fa-solid fa-bookmark"></i> <span class="favorites__count"><%= confession.favorites_count %></span></span>
-                                    </button>
-                                </div>
-                            </div>
-                    <% }) %>
-                    </div>
-                <% } %>
-            </div>
+            <div class="confessions"></div>
+            <button id="loadMoreBtn" class="btn">Učitaj više</button>
         </div>
     </main>
 
@@ -99,161 +80,191 @@
         <p>COPYRIGHT © 2025 - SVA PRAVA ZADRŽANA </p>
     </footer>
 
-    <script>
-        const likeButtons = document.querySelectorAll(".like__btn")
+<script>
+  const confessionsContainer = document.querySelector(".confessions");
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+  const filterSelect = document.querySelector(".filter__select");
 
-        likeButtons.forEach(button => {
-            button.addEventListener("click", async () => {
-                try {
-                    const confessionId = button.dataset.id 
+  let offset = 0;
+  const limit = 10;
+  let currentSort = filterSelect.value;
 
-                    const res = await fetch(`/like/${confessionId}`, {
-                        method: "POST",
-                        headers: {"Content-Type": "application/json"},
-                    })
+  async function loadConfessions(reset = false) {
+    if (reset) {
+      offset = 0;
+      confessionsContainer.innerHTML = "<p>Učitavam...</p>";
+    }
 
-                    if(res.ok) {
-                        const data = await res.json()
+    try {
+      const res = await fetch(
+        `/api/confessions?limit=${limit}&offset=${offset}&sort=${currentSort}`
+      );
 
-                        const likeText = button.querySelector(".like_text")
-                        const likesCount = button.querySelector(".likes__count")
+      if (res.ok) {
+        const data = await res.json();
 
-                        if(data.liked) {
-                            likesCount.textContent = data.likes_count
-                            likesCount.classList.add("liked")
-                        } else {
-                            likesCount.textContent = data.likes_count
-                            likesCount.classList.remove("liked")
-                        }
-                    }
-                } catch (error) {
-                    console.log(error);
-                }
-            })
-        });
+        if (data.confessions.length === 0 && offset === 0) {
+          confessionsContainer.innerHTML = "<p>Nema ispovijesti</p>";
+          loadMoreBtn.style.display = "none";
+          return;
+        }
 
-        const filterSelect = document.querySelector(".filter__select")
-        const confessionsContainer = document.querySelector(".confessions")
+        data.confessions.forEach((confession) => {
+          const card = document.createElement("div");
+          card.classList.add("card");
+          card.dataset.id = confession.id;
+          card.innerHTML = `
+            <p class="card__content">${confession.content}</p>
+            <div class="card__actions">
+              <button class="like__btn btn" data-id="${confession.id}">
+                <span class="like_text">
+                  <i class="fa-solid fa-heart"></i>
+                  <span class="likes__count">${confession.likes_count}</span>
+                </span>
+              </button>
+              <a class="comment__btn btn" data-id="${confession.id}">
+                <span class="comment__text">
+                  <i class="fa-solid fa-comment"></i>
+                  <span class="comments__count">${confession.comments_count}</span>
+                </span>
+              </a>
+              <button class="favorite__btn btn" data-id="${confession.id}">
+                <span class="favorite__text">
+                  <i class="fa-solid fa-bookmark"></i>
+                  <span class="favorites__count">${confession.favorites_count}</span>
+                </span>
+              </button>
+            </div>
+            <button class="report__btn">Prijavi</button>
+            <p class="card__date">
+               Napravljeno: ${new Date(confession.created_at).toLocaleString("bs-BA", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+              })}
+            </p>
+          `;
+          confessionsContainer.appendChild(card);
 
-        filterSelect.addEventListener("change", async() => {
-            const filter = filterSelect.value
-
+          // Like dugme
+          const likeBtn = card.querySelector(".like__btn");
+          likeBtn.addEventListener("click", async () => {
             try {
-                const res = await fetch(`/filter?sort=${filter}`)
-
-                if(res.ok) {
-                    const data = await res.json()
-
-                    confessionsContainer.innerHTML = ""
-
-                    if(data.confessions.length === 0) {
-                        confessionsContainer.innerHTML = "<p>Nema ispovijesti</p>"
-                        return
-                    }
-
-                    data.confessions.forEach(confession => {
-                        const card = document.createElement("div")
-                        card.classList.add("card")
-
-                        card.innerHTML = `
-                        <p class="card__content">${confession.content}</p>  
-                        
-                        <div class="card__actions">
-                            <button class="like__btn btn" data-id="${confession.id}">
-                                <span class="like_text"><i class="fa-solid fa-heart"></i> <span class="likes__count">${confession.likes_count}</span></span>                            
-                            </button>
-                            
-                            <a class="comment__btn btn" data-id="${confession.id}">
-                                <span class="comment__text"><i class="fa-solid fa-comment"></i> <span class="comments__count">${confession.comments_count}</span></span>                            
-                            </a>
-                            
-                            <button class="favorite__btn btn" data-id="${confession.id}">
-                                <span class="favorite__text"><i class="fa-solid fa-bookmark"></i> <span class="favorites__count">${confession.favorites_count}</span></span>
-                            </button>
-                        </div>
-                        `
-
-                        confessionsContainer.appendChild(card)
-
-                        const likeBtn = card.querySelector(".like__btn")
-                        likeBtn.addEventListener("click", async () => {
-                            try {
-                                const res = await fetch(`/like/${confession.id}`, {
-                                    method: "POST",
-                                    headers: { "Content-Type": "application/json" },
-                                })
-                                
-                                if(res.ok){
-                                    const data = await res.json()
-                                    likeBtn.querySelector(".likes__count").textContent = data.likes_count
-                                }
-                            } catch(err) { console.log(err) }
-                        })
-                    })
-                }
-            } catch (error) {
-                console.log(error);
+              const res = await fetch(`/like/${confession.id}`, {
+                method: "POST",
+              });
+              if (res.ok) {
+                const data = await res.json();
+                likeBtn.querySelector(".likes__count").textContent =
+                  data.likes_count;
+              }
+            } catch (err) {
+              console.log(err);
             }
+          });
+
+          // Commentsss
+          const commentBtn = card.querySelector(".comment__btn");
+          commentBtn.addEventListener("click", () => {
+            window.location = `/comments/${confession.id}`;
+          });
+
+          // Favoritess
+          const favBtn = card.querySelector(".favorite__btn");
+          favBtn.addEventListener("click", async () => {
+            try {
+              const res = await fetch(`/favorites/${confession.id}`, {
+                method: "POST",
+              });
+              if (res.ok) {
+                const data = await res.json();
+                favBtn.querySelector(".favorites__count").textContent =
+                  data.favorites_count;
+              }
+            } catch (err) {
+              console.log(err);
+            }
+          });
+
+          // Reporttt
+          const reportBtn = card.querySelector(".report__btn");
+          reportBtn.addEventListener("click", async () => {
+            try {
+              const res = await fetch(`/report/${confession.id}`, {
+                method: "POST",
+              });
+              if (res.ok) alert("Ispovijest poslana adminu");
+            } catch (err) {
+              console.log(err);
+            }
+          });
+        });
+
+        if (data.confessions.length < limit)
+          loadMoreBtn.style.display = "none";
+        else loadMoreBtn.style.display = "block";
+
+        offset += data.confessions.length;
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  loadMoreBtn.addEventListener("click", () => loadConfessions());
+
+  filterSelect.addEventListener("change", () => {
+    currentSort = filterSelect.value;
+    loadConfessions(true);
+  });
+
+  loadConfessions();
+
+  const topTenBtn = document.querySelector(".topTenBtn")
+
+topTenBtn.addEventListener("click", () => {
+        window.location = "/top-ten"
+    })
+
+        const monthBtn = document.querySelector(".monthBtn")
+
+        monthBtn.addEventListener("click", () => {
+            window.location = "/confession-of-month"
         })
 
-        const commentButtons = document.querySelectorAll(".comment__btn")
+        const reportButtons = document.querySelectorAll(".report__btn")
 
-        commentButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                const confessionId = button.dataset.id
-                window.location = `/comments/${confessionId}`
-            })
-        })
-
-        const favoriteButtons = document.querySelectorAll(".favorite__btn")
-
-        favoriteButtons.forEach(button => {
-            button.addEventListener("click", async () => {
+        reportButtons.forEach(button => {
+            button.addEventListener("click", async() => {
                 try {
-                    const confessionId = button.dataset.id
+                    const card = button.closest(".card")
+                    const confessionId = card.dataset.id
 
-                    const res = await fetch(`/favorites/${confessionId}`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" }
+                    const res = await fetch(`/report/${confessionId}`, {
+                        method: "POST"
                     })
 
                     if(res.ok) {
-                        const data = await res.json()
-
-                        let favoritesCount = button.querySelector(".favorites__count")
-
-                        favoritesCount.textContent = data.favorites_count
-
-                        if(data.favorited) {
-                            button.classList.add("favorited")
-                        } else {
-                            button.classList.remove("favorited")
-                        }
+                        alert("Ispovijest poslana adminu")
+                    } else {
+                        alert("Greška")
                     }
                 } catch (error) {
                     console.log(error);
                 }
             })
         })
-        
-        // Hamburger toggle
-        const navToggle = document.getElementById("navToggle");
-        const navMenu = document.getElementById("navMenu");
-        
-        navToggle.addEventListener("click", () => {
-            navMenu.classList.toggle("show");
-            
-            const icon = navToggle.querySelector("i");
-            if (navMenu.classList.contains("show")) {
-                icon.classList.remove("fa-bars");
-                icon.classList.add("fa-xmark");
-            } else {
-                icon.classList.remove("fa-xmark");
-                icon.classList.add("fa-bars");
-            }
-        });
+
+        const dailyBtn = document.querySelector(".dailyBtn")
+
+        dailyBtn.addEventListener("click", () => {
+            window.location = "/confession-of-day"
+        })
+
+</script>
 
 
-    </script>
 </body>
 </html>

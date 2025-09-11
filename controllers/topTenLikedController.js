@@ -1,3 +1,5 @@
+import pool from "../db/db.js"
+
 export const getTopTen = async(req, res) => {
     try {
         const query = "SELECT * FROM confessionS WHERE created_at >= NOW() - INTERVAL '7 days' AND status = 'published' ORDER BY likes_count DESC LIMIT 10"

@@ -11,18 +11,18 @@ export const postRegister = async(req, res) => {
     try {
         const { username, email, password, confirmPassword } = req.body
 
-        if(!username || !email || !password || !confirmPassword) { // provjera da li su sva polja popunjena
+        if(!username || !email || !password || !confirmPassword) { 
             return res.status(400).json({msg: "Sva polja su neophodna"})
         }
 
-        if(password != confirmPassword) { // provjera da li su oba passworda ista
+        if(password != confirmPassword) { 
             return res.status(400).json({msg: "Lozinke se ne slazu"})
         }
 
-        const checkUserExist = "SELECT * FROM public.users WHERE username = $1 OR email = $2" // query za provjeru ima li usera sa username-om
+        const checkUserExist = "SELECT * FROM public.users WHERE username = $1 OR email = $2" 
         const userCheck = await pool.query(checkUserExist, [username, email])
 
-        if(userCheck.rows.length > 0) { // provjera postoji li user za istim username
+        if(userCheck.rows.length > 0) { 
             return res.status(409).json({ msg: "Korisnik vec postoji" });
         }
 
@@ -30,7 +30,7 @@ export const postRegister = async(req, res) => {
 
         const query = "INSERT INTO public.users (username, email, password_hash) VALUES($1, $2, $3) RETURNING id, username, role" 
         
-        const result = await pool.query(query, [username, email, hashedPassword]) // ubacivanje novog usera u tabelu users
+        const result = await pool.query(query, [username, email, hashedPassword]) 
 
         const token = jwt.sign({ 
             id: result.rows[0].id,
@@ -40,7 +40,7 @@ export const postRegister = async(req, res) => {
         process.env.JWT_SECRET,
         { expiresIn: "24h"})
 
-        res.cookie("token", token,  { // JWT token koji sadrzi podatke za autentifikaciju, ističe za 24 sata
+        res.cookie("token", token,  { 
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", 
             sameSite: "strict",
@@ -62,7 +62,7 @@ export const postLogin = async(req, res) => {
     try {
         const { username, password } = req.body
 
-        if(!username || !password) { // provjera da li su sva polja popunjena
+        if(!username || !password) { 
             return res.status(400).json({msg: "Sva polja su neophodna"})
         }
 
@@ -80,7 +80,7 @@ export const postLogin = async(req, res) => {
             return res.status(400).json({msg: "Pogresna lozinka"})
         }
 
-        const token = jwt.sign({ // JWT token koji sadrzi podatke za autentifikaciju, ističe za 24 sata
+        const token = jwt.sign({
             id: user.rows[0].id,
             username: user.rows[0].username,
             role: user.rows[0].role

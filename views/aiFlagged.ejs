@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/usersList.css">
+    <link rel="stylesheet" href="/stylesheets/aiFlagged.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <h1 class="nav__title"><a href="/admin">Admin</a></h1>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="confessions">
+                <% if(confessions.length === 0) { %>
+                    <p>Nema ispovijesti</p>
+                <% } else { %>
+                    <div class="confessions">
+                    <% confessions.forEach(confession => { %>
+                            <div class="card" data-id="<%= confession.id %>">
+                                <p class="card__content"><%= confession.content %></p> 
+                                
+                                <button class="btn approve__btn">Odobri</button>
+
+                                <span class="status">Napravljeno: <%= new Date(confession.created_at).toLocaleString("bs-BA", {
+                                    day: "2-digit",
+                                    month: "long",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                }) %>
+                                </span>
+                            </div>
+                    <% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const approveButtons = document.querySelectorAll(".approve__btn")
+
+        approveButtons.forEach(button => {
+            button.addEventListener("click", async() => {
+                try {
+                    const card = button.closest(".card")
+                    const id = card.dataset.id
+
+                    const res = await fetch(`/ai-flagged/approve/${id}`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" }
+                    })
+
+                    if (res.ok) {
+                        card.remove(); 
+                    } else {
+                        alert("Greška prilikom odobravanja");
+                    }
+                } catch (error) {
+                    console.error(err);
+                    alert("Server error");
+                }
+            })
+        })
+    </script>
+</body>
+</html>

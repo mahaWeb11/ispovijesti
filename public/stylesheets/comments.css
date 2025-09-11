@@ -102,16 +102,16 @@ main {
     font-weight: 600;
     border: none;
     border-radius: 10px;
-    background: #2563eb;
+    background: #4E0911;
     color: #fff;
     cursor: pointer;
     transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
 }
 
 .new__comment button:hover {
-    background: #1d4ed8;
+    background: #4E0911;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(37,99,235,0.35);
+    /*box-shadow: 0 4px 12px rgba(37,99,235,0.35);*/
 }
 
 @media (min-width: 1000px) {

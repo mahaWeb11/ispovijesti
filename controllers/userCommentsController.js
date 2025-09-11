@@ -1,3 +1,5 @@
+import pool from "../db/db.js"
+
 export const getUserComments = async(req, res) => {
     try {
         const userId = req.params.id

@@ -5,9 +5,11 @@ Omogućava korisnicima da anonimno dijele svoja iskustva i price, lajkuju, komen
 Aplikacija podržava goste, registrovane korisnike i administratore sa različitim privilegijama.
 
 ## Tehnologije
-- Node.js, Express  
-- PostgreSQL  
+
+- Node.js, Express
+- PostgreSQL
 - EJS template
-- bcrypt (za šifre)  
-- JWT (za autentifikaciju)  
+- bcrypt (za šifre)
+- JWT (za autentifikaciju)
 - AJAX/dinamičko osvježavanje sadržaja
+- Express rate limit

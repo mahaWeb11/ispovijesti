@@ -1,3 +1,7 @@
+.nav__title a {
+  font-size: 1.4rem;
+}
+
 form {
     width: 90%;
     max-width: 500px;
@@ -42,7 +46,7 @@ textarea:focus {
 }
 
 button {
-  background: #1A2E6F;
+  background-color: #4E0911;
   color: white;
   border: none;
   padding: 0.8rem 1.5rem;
@@ -53,11 +57,17 @@ button {
 }
 
 button:hover {
-  background: #2563EB;
+  background-color: #4E0911;
 }
 
 button:active {
   transform: scale(0.97);
+}
+
+@media (min-width: 450px) {
+  .nav__title a {
+    font-size: 1.8rem;
+  }
 }
 
 @media (min-width: 1000px) {
